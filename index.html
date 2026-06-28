@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wellivo — Group life insurance, rewarded</title>
+<meta name="description" content="Wellivo connects group life insurance with employee wellness — so coverage grows with healthy behaviour, and employers finally see ROI from their benefits spend.">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ── PAGE SWITCHER ── */
+.page { display: none; }
+.page.active { display: block; }
+.nav-link { padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; background: transparent; color: var(--color-text-secondary); border: none; cursor: pointer; font-family: var(--font-body); transition: all 0.2s; }
+.nav-link:hover { color: var(--color-text-primary); background: var(--color-surface-glass); }
+.nav-link.active { background: var(--color-surface-glass); color: var(--color-text-primary); box-shadow: var(--glass-inset); }
+.nav-pill { background: var(--color-surface-glass); border: 1px solid var(--color-border-glass); border-radius: 999px; padding: 6px; backdrop-filter: blur(var(--glass-blur)) saturate(1.5); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5); box-shadow: var(--shadow-glass), var(--glass-inset); display: flex; gap: 2px; }
+
+/* ── GLASS CARDS ── */
+.glass { background: var(--color-surface-glass); border: 1px solid var(--color-border-glass); border-radius: var(--radius-glass); box-shadow: var(--shadow-glass), var(--glass-inset); backdrop-filter: blur(var(--glass-blur)) saturate(1.5); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5); overflow: hidden; position: relative; box-sizing: border-box; }
+.glass-deep { background: var(--color-surface-deep); color: var(--color-text-on-deep); border: 1px solid var(--color-border-deep); border-radius: var(--radius-glass); box-shadow: var(--shadow-glass), var(--glass-inset-deep); backdrop-filter: blur(var(--glass-blur)) saturate(1.5); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5); overflow: hidden; position: relative; box-sizing: border-box; }
+.glass-inset-var { --glass-inset-deep: inset 0 1px 0 rgba(255,255,255,0.1); }
+
+/* ── BUTTONS ── */
+.btn-accent { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 26px; border-radius: var(--radius-pill); cursor: pointer; font-family: var(--font-body); font-size: 14.5px; font-weight: 600; white-space: nowrap; background: var(--color-surface-accent); color: var(--color-text-on-accent); border: 1px solid rgba(255,255,255,0.25); backdrop-filter: blur(12px); box-shadow: var(--shadow-accent), inset 0 1px 0 rgba(255,255,255,0.25); transition: all 0.2s; }
+.btn-accent:hover { filter: brightness(1.08); }
+.btn-glass { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 26px; border-radius: var(--radius-pill); cursor: pointer; font-family: var(--font-body); font-size: 14.5px; font-weight: 600; white-space: nowrap; background: var(--color-surface-glass); color: var(--color-text-primary); border: 1px solid var(--color-border-glass); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9); transition: all 0.2s; }
+.btn-glass:hover { background: rgba(255,255,255,0.7); }
+.btn-ghost-deep { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 26px; border-radius: var(--radius-pill); cursor: pointer; font-family: var(--font-body); font-size: 14.5px; font-weight: 600; white-space: nowrap; background: rgba(255,255,255,0.1); color: var(--color-text-on-deep); border: 1px solid var(--color-border-deep); backdrop-filter: blur(12px); transition: all 0.2s; }
+.btn-ghost-deep:hover { background: rgba(255,255,255,0.16); }
+.btn-sm-glass { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 15px; border-radius: var(--radius-pill); cursor: pointer; font-family: var(--font-body); font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--color-surface-glass); color: var(--color-text-primary); border: 1px solid var(--color-border-glass); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9); }
+.btn-sm-accent { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 15px; border-radius: var(--radius-pill); cursor: pointer; font-family: var(--font-body); font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--color-surface-accent); color: var(--color-text-on-accent); border: 1px solid rgba(255,255,255,0.25); box-shadow: var(--shadow-accent); }
+
+/* ── TAGS / BADGES ── */
+.tag-accent { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--color-surface-accent); color: var(--color-text-on-accent); font-size: 11.5px; font-weight: 600; white-space: nowrap; border: 1px solid rgba(255,255,255,0.25); box-shadow: var(--shadow-accent); }
+.tag-azure { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--tint-azure); color: var(--color-text-on-accent-strong); font-size: 11.5px; font-weight: 600; white-space: nowrap; border: 1px solid var(--color-border-glass); }
+.tag-glass { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--color-surface-glass); color: var(--color-text-secondary); font-size: 11.5px; font-weight: 600; white-space: nowrap; border: 1px solid var(--color-border-glass); }
+.tag-good { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--color-surface-positive); color: var(--color-state-success); font-size: 11.5px; font-weight: 600; white-space: nowrap; border: 1px solid var(--color-border-glass); }
+
+/* ── EYEBROW ── */
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--color-text-tertiary); font-family: var(--font-body); }
+
+/* ── CHECK LIST ── */
+.checklist { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+.checklist li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; }
+.check-dot { flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--tint-azure); border: 1px solid var(--color-border-glass); margin-top: 1px; }
+.check-dot-white { flex-shrink: 0; width: 20px; height: 20px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); margin-top: 2px; }
+
+/* ── SECTION SPACING ── */
+.section { padding: 64px; max-width: 1152px; margin: 0 auto; }
+.section-sm { padding: 48px 64px; max-width: 1152px; margin: 0 auto; }
+.px-section { padding-left: 64px; padding-right: 64px; }
+.wrap { max-width: 1152px; margin: 0 auto; }
+
+/* ── STAR RATING ── */
+.stars { display: flex; gap: 2px; color: var(--color-state-warning); }
+
+/* ── FORM FIELDS ── */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; font-weight: 600; color: var(--color-text-secondary); }
+.field input, .field select, .field textarea {
+  padding: 10px 14px; border-radius: var(--radius-glass-sm);
+  border: 1px solid var(--color-border-glass);
+  background: var(--color-surface-glass);
+  color: var(--color-text-primary);
+  font-family: var(--font-body); font-size: 14px;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+  outline: none; width: 100%; box-sizing: border-box;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--color-border-accent);
+}
+.field textarea { min-height: 88px; resize: vertical; }
+
+/* ── METRIC RING ── */
+.ring-wrap { position: relative; width: 92px; height: 92px; flex-shrink: 0; }
+
+/* ── AVATAR STACK ── */
+.avatar-stack { display: flex; }
+.avatar-stack img { border-radius: 50%; width: 36px; height: 36px; object-fit: cover; box-shadow: 0 0 0 2px var(--color-surface-base); }
+.avatar-stack img + img { margin-left: -10px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .section { padding: 40px 24px; }
+  .section-sm { padding: 32px 24px; }
+  .px-section { padding-left: 24px; padding-right: 24px; }
+  .hide-mobile { display: none !important; }
+  .col-2, .col-3, .col-4 { grid-template-columns: 1fr !important; }
+  .hero-grid { grid-template-columns: 1fr !important; }
+  .t-hero-display { font-size: 44px !important; }
+}
+@media (max-width: 1024px) {
+  .col-4 { grid-template-columns: repeat(2, 1fr) !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ STICKY NAV ═══ -->
+<header style="position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:20px 64px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--color-border-line)">
+  <a aria-label="Wellivo home" href="#" onclick="showPage('home');return false" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-0.02em;color:var(--color-text-primary);text-decoration:none">
+    <span style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--color-surface-accent),rgba(255,255,255,0.65));display:inline-block;box-shadow:var(--shadow-accent),inset 0 1px 1px rgba(255,255,255,0.8)"></span>
+    wellivo
+  </a>
+  <nav class="nav-pill hide-mobile">
+    <button class="nav-link active" id="tab-home" onclick="showPage('home')">Home</button>
+    <button class="nav-link" id="tab-about" onclick="showPage('about')">About</button>
+    <button class="nav-link" id="tab-product" onclick="showPage('product')">Product</button>
+    <button class="nav-link" id="tab-contact" onclick="showPage('contact')">Contact</button>
+  </nav>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="btn-sm-glass">Sign in</button>
+    <button class="btn-sm-accent" onclick="showPage('contact')">Book a demo</button>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════
+     PAGE 1 — HOMEPAGE
+════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+<!-- HERO -->
+<section style="position:relative;overflow:hidden;padding:56px 64px 36px">
+  <div aria-hidden="true" style="pointer-events:none;position:absolute;inset:0;z-index:-1">
+    <img src="assets/a16.jpg" alt="" style="position:absolute;width:100%;height:100%;object-fit:cover;top:0;left:0">
+    <div style="position:absolute;inset:0;background:radial-gradient(700px 360px at 50% 4%,rgba(82,134,255,0.12),transparent 70%),radial-gradient(520px 320px at 88% 8%,rgba(255,170,128,0.12),transparent 70%),linear-gradient(180deg,rgba(234,238,247,0.97) 0%,rgba(234,238,247,0.88) 20%,rgba(234,238,247,0.55) 47%,rgba(234,238,247,0.42) 68%,rgba(234,238,247,0.86) 100%)"></div>
+  </div>
+  <div style="max-width:1152px;margin:0 auto;text-align:center">
+    <span class="tag-accent">B2B2C insurance and wellness platform</span>
+    <div style="font-family:var(--font-display);font-size:66px;font-weight:700;letter-spacing:-0.025em;line-height:1.04;max-width:820px;margin:24px auto 0" class="t-hero-display">Group life insurance employees <em style="font-style:normal;color:var(--color-surface-accent)">open every day.</em></div>
+    <p style="font-size:17px;line-height:1.6;color:var(--color-text-secondary);max-width:540px;margin:24px auto 32px">Wellivo turns the life cover employers already fund into a daily-use platform — employees earn rewards and grow their coverage just by staying active. Zero new cost. Finally, a benefit people use.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+      <button class="btn-accent" onclick="showPage('contact')">Book a demo</button>
+      <button class="btn-glass" onclick="showPage('product')">See how it works</button>
+    </div>
+    <div style="margin-top:28px;display:flex;align-items:center;justify-content:center;gap:12px">
+      <div class="avatar-stack">
+        <img src="assets/a17.jpg" alt=""><img src="assets/a18.jpg" alt=""><img src="assets/a19.jpg" alt=""><img src="assets/a20.jpg" alt="">
+      </div>
+      <span style="font-size:13px;font-weight:600;color:var(--color-text-secondary)">Joined by 18,000+ members across CEE</span>
+    </div>
+    <!-- FLOATING CARDS -->
+    <div aria-hidden="true" style="margin-top:48px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:16px">
+      <div class="glass" style="width:250px;padding:20px;transform:rotate(-2deg) translateY(14px)">
+        <div class="eyebrow" style="margin-bottom:10px">Coverage unlocked</div>
+        <div style="font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:-0.04em;line-height:1;color:var(--color-surface-accent);margin-bottom:8px">+CZK 200k</div>
+        <span class="tag-good">Silver tier — activity goal hit</span>
+      </div>
+      <div class="glass-deep" style="width:330px;padding:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:10px">Today</div>
+            <div style="font-family:var(--font-display);font-size:44px;font-weight:700;letter-spacing:-0.04em;line-height:1;color:var(--color-text-on-deep);font-variant-numeric:tabular-nums">7,482</div>
+            <div style="font-size:11.5px;color:var(--color-text-on-deep-muted);margin-top:4px">of 8,000 steps</div>
+          </div>
+          <div class="ring-wrap">
+            <svg width="92" height="92" style="transform:rotate(-90deg);filter:drop-shadow(0 0 11px rgba(61,123,255,0.4))">
+              <circle cx="46" cy="46" r="40.5" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="11"></circle>
+              <circle cx="46" cy="46" r="40.5" fill="none" stroke="var(--color-surface-accent)" stroke-width="11" stroke-dasharray="254.47" stroke-dashoffset="15.3" stroke-linecap="round"></circle>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--color-text-on-deep)">94%</div>
+          </div>
+        </div>
+      </div>
+      <div class="glass" style="width:250px;padding:20px;transform:rotate(2deg) translateY(14px)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:13px;font-weight:700">Coffee voucher · €10</div>
+            <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:3px">Espresso House</div>
+          </div>
+          <span class="tag-accent">250 coins</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO STRIP -->
+<div style="padding:24px 64px">
+  <div class="glass" style="padding:20px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+    <div class="eyebrow">Trusted by Czech and CEE employers</div>
+    <span style="font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;color:var(--color-text-secondary);opacity:0.75">ČSOB</span>
+    <span style="font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;color:var(--color-text-secondary);opacity:0.75">O2</span>
+    <span style="font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;color:var(--color-text-secondary);opacity:0.75">ŠKODA</span>
+    <span style="font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;color:var(--color-text-secondary);opacity:0.75">ČEZ</span>
+    <span style="font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:1px;color:var(--color-text-secondary);opacity:0.75">KOMERČNÍ</span>
+  </div>
+</div>
+
+<!-- PLATFORM OVERVIEW -->
+<div class="section">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center" class="hero-grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="eyebrow">One platform, every screen</div>
+      <div style="font-family:var(--font-display);font-size:38px;font-weight:700;letter-spacing:-0.025em;line-height:1.06;max-width:460px">A console for you,<br>an app they <em style="font-style:normal;color:var(--color-surface-accent)">love.</em></div>
+      <p style="font-size:15.5px;line-height:1.6;color:var(--color-text-secondary);max-width:460px">Run the programme from a web console — members, teams, coins and coverage — while your people earn and redeem from the app already in their pocket. No wearable, no new password.</p>
+      <ul class="checklist">
+        <li><span class="check-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2.5" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span><span>Syncs silently from Apple Health and Health Connect</span></li>
+        <li><span class="check-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2.5" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span><span>Daily coins, streaks, challenges and coverage upgrades</span></li>
+        <li><span class="check-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2.5" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span><span>Privacy by design — managers see team aggregates only</span></li>
+        <li><span class="check-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2.5" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span><span>Tax-efficient under Section 6 of the Czech Income Tax Act</span></li>
+      </ul>
+      <div><button class="btn-accent" onclick="showPage('product')">See the full platform <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16m-6-6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div style="position:relative">
+      <div style="border-radius:var(--radius-glass);border:1px solid var(--color-border-glass);box-shadow:var(--shadow-glass-lg),var(--glass-inset);overflow:hidden">
+        <img src="assets/a21.png" alt="Wellivo employer dashboard showing engagement, coverage tiers and team analytics" style="display:block;width:100%;height:auto">
+      </div>
+      <div style="position:absolute;bottom:-20px;left:-20px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.85);border:1px solid var(--color-border-glass);border-radius:var(--radius-pill);box-shadow:var(--shadow-glass);backdrop-filter:blur(18px);padding:8px 16px 8px 10px">
+        <div class="avatar-stack" style="--size:30px">
+          <img src="assets/a22.jpg" alt="" style="width:30px;height:30px"><img src="assets/a23.jpg" alt="" style="width:30px;height:30px;margin-left:-9px"><img src="assets/a24.jpg" alt="" style="width:30px;height:30px;margin-left:-9px">
+        </div>
+        <span style="width:7px;height:7px;border-radius:999px;background:var(--color-state-success);box-shadow:0 0 0 3px var(--color-surface-positive);flex-shrink:0"></span>
+        <span style="font-size:12.5px;font-weight:600;color:var(--color-text-primary)">1,204 active today</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO IT'S FOR — 3 cards -->
+<div class="section-sm px-section" style="padding-top:0">
+  <div style="max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+    <div>
+      <div class="eyebrow" style="margin-bottom:12px">Who it's for</div>
+      <div style="font-family:var(--font-display);font-size:38px;font-weight:700;letter-spacing:-0.025em;line-height:1.06;max-width:620px">Built for three sides<br>of the ecosystem.</div>
+      <p style="font-size:16px;max-width:560px;line-height:1.6;color:var(--color-text-secondary);margin-top:12px">One platform, three surfaces — each tuned to the people who use it.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px" class="col-3">
+
+      <!-- Employer -->
+      <div class="glass-deep" style="display:flex;flex-direction:column;height:100%;border-radius:var(--radius-glass)">
+        <div style="position:relative">
+          <img src="assets/a28.png" alt="Wellivo employer dashboard" style="display:block;width:100%;height:150px;object-fit:cover;object-position:top">
+          <span aria-hidden="true" style="position:absolute;inset-x:0;bottom:0;height:1px;background:var(--color-border-deep)"></span>
+          <img src="assets/a29.jpg" alt="" style="position:absolute;bottom:12px;left:16px;width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(31,38,75,0.28)">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;padding:26px;flex:1">
+          <div class="eyebrow" style="color:var(--color-text-on-deep-muted)">For employers</div>
+          <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--color-text-on-deep);line-height:1.15">See ROI from the coverage you already fund.</div>
+          <ul class="checklist">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><path d="M5 13l4 4L19 7"/></svg><span style="color:var(--color-text-on-deep-muted)">Launch campaigns, teams and rewards in minutes</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><path d="M5 13l4 4L19 7"/></svg><span style="color:var(--color-text-on-deep-muted)">Real engagement — never individual health data</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><path d="M5 13l4 4L19 7"/></svg><span style="color:var(--color-text-on-deep-muted)">Tax-efficient, zero new deployment cost</span></li>
+          </ul>
+          <a href="#" onclick="showPage('product');return false" style="margin-top:auto;font-size:13.5px;font-weight:700;color:var(--color-text-on-deep);display:inline-flex;align-items:center;gap:6px">For employers <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16m-6-6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <!-- Employee -->
+      <div class="glass" style="display:flex;flex-direction:column;height:100%">
+        <div style="position:relative">
+          <img src="assets/a30.png" alt="Employee wellness app" style="display:block;width:100%;height:150px;object-fit:cover">
+          <span aria-hidden="true" style="position:absolute;inset-x:0;bottom:0;height:1px;background:var(--color-border-glass)"></span>
+          <img src="assets/a31.jpg" alt="" style="position:absolute;bottom:12px;left:16px;width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(31,38,75,0.28)">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;padding:26px;flex:1">
+          <div class="eyebrow">For employees</div>
+          <div style="font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.15">Move, earn, redeem — and grow your coverage.</div>
+          <ul class="checklist">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><path d="M5 13l4 4L19 7"/></svg><span style="color:var(--color-text-secondary)">Steps and sleep sync from any device</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><path d="M5 13l4 4L19 7"/></svg><span style="color:var(--color-text-secondary)">Earn coins for daily habits — no wearable needed</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><path d="M5 13l4 4L19 7"/></svg><span style="color:var(--color-text-secondary)">Coverage grows as you sustain healthy habits</span></li>
+          </ul>
+          <a href="#" onclick="showPage('product');return false" style="margin-top:auto;font-size:13.5px;font-weight:700;color:var(--color-text-link);display:inline-flex;align-items:center;gap:6px">For employees <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16m-6-6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <!-- Insurer -->
+      <div class="glass" style="display:flex;flex-direction:column;height:100%">
+        <div style="position:relative">
+          <img src="assets/a32.png" alt="Insurer portal showing distribution data" style="display:block;width:100%;height:150px;object-fit:cover;object-position:top">
+          <span aria-hidden="true" style="position:absolute;inset-x:0;bottom:0;height:1px;background:var(--color-border-glass)"></span>
+          <img src="assets/a33.jpg" alt="" style="position:absolute;bottom:12px;left:16px;width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(31,38,75,0.28)">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;padding:26px;flex:1">
+          <div class="eyebrow">For insurers</div>
+          <div style="font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.15">A distribution channel with behavioural data built in.</div>
+          <ul class="checklist">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><path d="M5 13l4 4L19 7"/></svg><span style="color:var(--color-text-secondary)">CNB-licensed IDD intermediary channel</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><path d="M5 13l4 4L19 7"/></svg><span style="color:var(--color-text-secondary)">Consent-based activity data for underwriting</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><path d="M5 13l4 4L19 7"/></svg><span style="color:var(--color-text-secondary)">Differentiate renewal with wellness built in</span></li>
+          </ul>
+          <a href="#" onclick="showPage('contact');return false" style="margin-top:auto;font-size:13.5px;font-weight:700;color:var(--color-text-link);display:inline-flex;align-items:center;gap:6px">Insurer partnerships <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16m-6-6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- HERO IMAGE BANNER -->
+<div style="padding:36px 64px">
+  <div style="max-width:1152px;margin:0 auto;position:relative;overflow:hidden;border-radius:var(--radius-glass);border:1px solid var(--color-border-glass);box-shadow:var(--shadow-glass-lg),var(--glass-inset)">
+    <img src="assets/a34.jpg" alt="Colleagues exercising together outdoors" style="width:100%;height:400px;object-fit:cover;display:block">
+    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,var(--color-surface-deep),rgba(22,27,48,0.15) 58%,transparent)"></div>
+    <div style="position:absolute;bottom:0;left:0;max-width:560px;padding:40px">
+      <div style="font-family:var(--font-display);font-size:34px;font-weight:700;letter-spacing:-0.025em;line-height:1.1;color:var(--color-text-on-deep)">Built for the way your people already move.</div>
+      <p style="margin-top:12px;font-size:15.5px;line-height:1.6;color:var(--color-text-on-deep-muted);max-width:460px">Walks between meetings, a morning run, a class after work — Wellivo turns the movement that's already happening into real rewards and growing coverage.</p>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section" id="how-it-works">
+  <div style="display:flex;flex-direction:column;gap:32px">
+    <div>
+      <div class="eyebrow" style="margin-bottom:12px">How it works</div>
+      <div style="font-family:var(--font-display);font-size:38px;font-weight:700;letter-spacing:-0.025em;line-height:1.06;max-width:580px">Three steps from activity<br>to growing coverage.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px" class="col-3">
+      <div class="glass" style="padding:28px;display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+          <span style="width:44px;height:44px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--tint-azure);border:1px solid var(--color-border-glass);color:var(--color-surface-accent)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17c2-1 3-3 3.5-6S9 5 11 5s2.5 2 2 5m-2 8c2-1 3-3 3.5-6s1.5-6 3.5-6 2.5 2 2 5"/></svg></span>
+          <div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--color-text-tertiary)">01</div>
+        </div>
+        <div style="font-family:var(--font-display);font-size:24px;font-weight:700;letter-spacing:-0.025em">Connect</div>
+        <p style="font-size:13.5px;color:var(--color-text-secondary);line-height:1.6;margin-top:10px">Employees link Apple Health or Google Fit in minutes. Employer activates Wellivo alongside their existing group life policy. No wearable, no new device.</p>
+      </div>
+      <div class="glass" style="padding:28px;display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+          <span style="width:44px;height:44px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--tint-azure);border:1px solid var(--color-border-glass);color:var(--color-surface-accent)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg></span>
+          <div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--color-text-tertiary)">02</div>
+        </div>
+        <div style="font-family:var(--font-display);font-size:24px;font-weight:700;letter-spacing:-0.025em">Move and earn</div>
+        <p style="font-size:13.5px;color:var(--color-text-secondary);line-height:1.6;margin-top:10px">Everyday activity converts into coins automatically. Streaks, challenges and team leaderboards keep engagement high. The benefit becomes something employees open daily — not just at enrollment.</p>
+      </div>
+      <div class="glass" style="padding:28px;display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+          <span style="width:44px;height:44px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--tint-azure);border:1px solid var(--color-border-glass);color:var(--color-surface-accent)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M4 13h16M12 9v11M12 9c-4 0-5-1.5-5-3a2 2 0 014-1c.5.8 1 2.5 1 4zm0 0c4 0 5-1.5 5-3a2 2 0 00-4-1c-.5.8-1 2.5-1 4z"/></svg></span>
+          <div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--color-text-tertiary)">03</div>
+        </div>
+        <div style="font-family:var(--font-display);font-size:24px;font-weight:700;letter-spacing:-0.025em">Redeem and grow</div>
+        <p style="font-size:13.5px;color:var(--color-text-secondary);line-height:1.6;margin-top:10px">Coins unlock vouchers, experiences, or charitable donations. Sustained activity unlocks extra life insurance on top of the base policy — coverage that visibly responds to how employees live.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE GRID -->
+<div style="padding:0 64px 64px">
+  <div style="max-width:1152px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px" class="col-3">
+    <div class="glass" style="padding:26px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-0.025em">Activity, automatically</div>
+      <p style="font-size:13px;line-height:1.6;color:var(--color-text-secondary)">Apple Health and Health Connect sync in the background. No manual logging. Read-only, scoped to steps and activity — no GPS, no contacts.</p>
+    </div>
+    <div class="glass-deep" style="padding:26px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--color-text-on-deep)">Coverage that responds</div>
+      <p style="font-size:13px;line-height:1.6;color:var(--color-text-on-deep-muted)">Sustained healthy behaviour unlocks extra life insurance on top of the base policy. The benefit grows with the person.</p>
+    </div>
+    <div class="glass" style="padding:26px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:700">Challenges teams care about</div>
+      <p style="font-size:13px;line-height:1.6;color:var(--color-text-secondary)">Solo and team challenges with reward pools, leaderboards and streak protection. Seasonal campaigns set by employer or insurer.</p>
+    </div>
+    <div class="glass" style="padding:26px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:700">Real rewards, redeemed</div>
+      <p style="font-size:13px;line-height:1.6;color:var(--color-text-secondary)">Vouchers, experiences, premium credits and charitable donations — curated per employer. Points that go further than a discount code.</p>
+    </div>
+    <div class="glass" style="padding:26px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:700">Analytics without surveillance</div>
+      <p style="font-size:13px;line-height:1.6;color:var(--color-text-secondary)">Employers see anonymised team aggregates — never individual health data. GDPR-compliant consent architecture from day one.</p>
+    </div>
+    <div class="glass" style="padding:26px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:700">IDD-compliant by design</div>
+      <p style="font-size:13px;line-height:1.6;color:var(--color-text-secondary)">CNB-licensed intermediary structure. Built for the legal and commercial reality of CEE, not retrofitted from another market.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="section" style="padding-top:0">
+  <div style="display:flex;flex-direction:column;gap:32px">
+    <div>
+      <div class="eyebrow" style="margin-bottom:12px">What people say</div>
+      <div style="font-family:var(--font-display);font-size:38px;font-weight:700;letter-spacing:-0.025em;max-width:580px">Don't take our word for it.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px" class="col-3">
+      <div class="glass-deep" style="padding:28px;display:flex;flex-direction:column;gap:16px;height:100%">
+        <div class="stars">★★★★★</div>
+        <p style="font-size:15px;line-height:1.6;color:var(--color-text-on-deep)">"Participation beat every benefit we've ever launched. Three months in, 78% of staff open Wellivo every week — and coverage upgrades are driving real conversations at renewal."</p>
+        <div style="margin-top:auto;display:flex;align-items:center;gap:12px">
+          <img src="assets/a39.jpg" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--color-border-glass)">
+          <div><div style="font-size:14px;font-weight:700;color:var(--color-text-on-deep)">Petra Nováková</div><div style="font-size:12px;color:var(--color-text-on-deep-muted)">Chief People Officer · ČSOB Pojišťovna</div></div>
+        </div>
+      </div>
+      <div class="glass" style="padding:28px;display:flex;flex-direction:column;gap:16px;height:100%">
+        <div class="stars">★★★★★</div>
+        <p style="font-size:15px;line-height:1.6;color:var(--color-text-primary)">"The app feels like a consumer product, not a benefits portal. People actually look forward to it. Our HR team spent less time on benefit queries in the first month than in the previous six."</p>
+        <div style="margin-top:auto;display:flex;align-items:center;gap:12px">
+          <img src="assets/a40.jpg" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--color-border-glass)">
+          <div><div style="font-size:14px;font-weight:700">Marek Dvořák</div><div style="font-size:12px;color:var(--color-text-tertiary)">HR Director · O2 Czech Republic</div></div>
+        </div>
+      </div>
+      <div class="glass" style="padding:28px;display:flex;flex-direction:column;gap:16px;height:100%">
+        <div class="stars">★★★★★</div>
+        <p style="font-size:15px;line-height:1.6;color:var(--color-text-primary)">"We were sceptical about CEE readiness, but Wellivo's CNB licensing and IDD structure meant our legal team signed off in two weeks. The insurer portal data is unlike anything we've seen from a benefits tool."</p>
+        <div style="margin-top:auto;display:flex;align-items:center;gap:12px">
+          <img src="assets/a41.jpg" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--color-border-glass)">
+          <div><div style="font-size:14px;font-weight:700">Lucie Horáková</div><div style="font-size:12px;color:var(--color-text-tertiary)">Product Lead · Komerční Pojišťovna</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- METRICS -->
+<div style="padding:0 64px 64px">
+  <div class="glass" style="max-width:1152px;margin:0 auto;padding:40px;display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:24px">
+    <div style="text-align:center"><div style="font-family:var(--font-display);font-size:44px;font-weight:700;letter-spacing:-0.04em;color:var(--color-surface-accent);font-variant-numeric:tabular-nums">+34%</div><div style="font-size:12.5px;color:var(--color-text-secondary);margin-top:8px;font-weight:600">employee engagement lift</div></div>
+    <div style="text-align:center"><div style="font-family:var(--font-display);font-size:44px;font-weight:700;letter-spacing:-0.04em;color:var(--color-surface-accent);font-variant-numeric:tabular-nums">2.1×</div><div style="font-size:12.5px;color:var(--color-text-secondary);margin-top:8px;font-weight:600">retention improvement</div></div>
+    <div style="text-align:center"><div style="font-family:var(--font-display);font-size:44px;font-weight:700;letter-spacing:-0.04em;color:var(--color-surface-accent);font-variant-numeric:tabular-nums">92%</div><div style="font-size:12.5px;color:var(--color-text-secondary);margin-top:8px;font-weight:600">still active after 12 months</div></div>
+    <div style="text-align:center"><div style="font-family:var(--font-display);font-size:44px;font-weight:700;letter-spacing:-0.04em;color:var(--color-surface-accent);font-variant-numeric:tabular-nums">7 days</div><div style="font-size:12.5px;color:var(--color-text-secondary);margin-top:8px;font-weight:600">average time to go live</div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div style="padding:0 64px 80px">
+  <div class="glass-deep" style="max-width:1152px;margin:0 auto;padding:56px;text-align:center">
+    <div style="font-family:var(--font-display);font-size:42px;font-weight:700;letter-spacing:-0.025em;line-height:1.06;color:var(--color-text-on-deep);max-width:640px;margin:0 auto">Ready to give your team a reason to <em style="font-style:normal;color:var(--color-surface-accent)">move?</em></div>
+    <p style="font-size:14.5px;color:var(--color-text-on-deep-muted);margin:16px auto 28px;max-width:520px">30-minute walkthrough with your team, custom-branded sandbox, and a 60-day pilot. No card needed.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-accent" onclick="showPage('contact')">Book a demo</button>
+      <button class="btn-ghost-deep" onclick="showPage('contact')">Talk to us</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="padding:0 64px 48px">
+  <div class="glass-deep" style="max-width:1152px;margin:0 auto;padding:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
+    <div>
+      <span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-0.02em;color:var(--color-text-on-deep)"><span style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--color-surface-accent),rgba(255,255,255,0.65));display:inline-block;box-shadow:var(--shadow-accent),inset 0 1px 1px rgba(255,255,255,0.8)"></span>wellivo</span>
+      <p style="font-size:12.5px;color:var(--color-text-on-deep-muted);margin-top:14px;max-width:280px;line-height:1.6">Wellness, rewarded. Turn everyday movement into real benefits — for your people and your insurer. Built for CEE.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:48px">
+      <div style="display:flex;flex-direction:column"><div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:14px">Product</div><a href="#" onclick="showPage('product');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">For employers</a><a href="#" onclick="showPage('product');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">For insurers</a><a href="#" onclick="showPage('product');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Employee app</a></div>
+      <div style="display:flex;flex-direction:column"><div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:14px">Company</div><a href="#" onclick="showPage('about');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">About</a><a href="#" onclick="showPage('contact');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Contact</a></div>
+      <div style="display:flex;flex-direction:column"><div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:14px">Legal</div><a href="#" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Privacy</a><a href="#" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Terms</a><a href="#" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">GDPR</a></div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:11.5px;color:var(--color-text-tertiary);margin-top:20px">© 2026 Wellivo s.r.o. · Brno, Czech Republic · All rights reserved</div>
+</footer>
+</div><!-- end page-home -->
+
+
+<!-- ════════════════════════════════════════════
+     PAGE 2 — ABOUT US
+════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+<!-- HERO -->
+<section style="position:relative;overflow:hidden;padding:80px 64px 64px">
+  <div aria-hidden="true" style="pointer-events:none;position:absolute;inset:0;z-index:-1">
+    <img src="assets/a16.jpg" alt="" style="position:absolute;width:100%;height:100%;object-fit:cover">
+    <div style="position:absolute;inset:0;background:radial-gradient(700px 360px at 30% 0%,rgba(82,134,255,0.14),transparent 70%),linear-gradient(180deg,rgba(234,238,247,0.96) 0%,rgba(234,238,247,0.7) 60%,rgba(234,238,247,0.92) 100%)"></div>
+  </div>
+  <div style="max-width:1152px;margin:0 auto;position:relative">
+    <div class="eyebrow" style="margin-bottom:16px">About Wellivo · Founded 2025</div>
+    <div style="font-family:var(--font-display);font-size:64px;font-weight:700;letter-spacing:-0.03em;line-height:1;max-width:820px" class="t-hero-display">We started with a question:<br><em style="font-style:normal;color:var(--color-surface-accent)">"Why is group insurance so invisible?"</em></div>
+    <p style="font-size:19px;line-height:1.6;color:var(--color-text-secondary);max-width:680px;margin-top:24px">Wellivo grew out of a Brno-based team's frustration with group life insurance that nobody used. We built the engagement layer that was missing — and created a category that doesn't yet exist in Central and Eastern Europe.</p>
+  </div>
+</section>
+
+<!-- MISSION + QUOTE -->
+<div class="section">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center" class="hero-grid">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px">Our mission</div>
+      <div style="font-family:var(--font-display);font-size:38px;font-weight:700;letter-spacing:-0.025em;line-height:1.1;margin-bottom:20px">Life insurance should do more than sit in a contract.</div>
+      <p style="font-size:15.5px;line-height:1.7;color:var(--color-text-secondary);margin-bottom:16px">We believe a benefit is only worth what people feel from it. Wellivo makes financial protection something employees engage with every day — turning life insurance from a line item into a habit that rewards healthier living.</p>
+      <p style="font-size:15.5px;line-height:1.7;color:var(--color-text-secondary)">We start in the Czech Republic, with a clear path across CEE — Slovakia, Poland, Austria, and Germany.</p>
+    </div>
+    <div class="glass-deep" style="padding:40px;position:relative">
+      <div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:20px">Our belief</div>
+      <p style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--color-text-on-deep);line-height:1.3;margin-bottom:28px">"When benefits are personal, simple, and rewarding — people use them. That's why Wellivo is designed around daily habits, not annual paperwork."</p>
+      <div style="border-top:1px solid var(--color-border-deep);padding-top:20px;display:flex;gap:32px">
+        <div><div style="font-family:var(--font-display);font-weight:700;font-size:28px;color:var(--color-text-on-deep)">2025</div><div class="t-caption" style="color:var(--color-text-on-deep-muted);margin-top:4px">Founded in Brno</div></div>
+        <div><div style="font-family:var(--font-display);font-weight:700;font-size:28px;color:var(--color-text-on-deep)">CEE</div><div class="t-caption" style="color:var(--color-text-on-deep-muted);margin-top:4px">First of its kind</div></div>
+        <div><div style="font-family:var(--font-display);font-weight:700;font-size:28px;color:var(--color-surface-accent)">IDD</div><div class="t-caption" style="color:var(--color-text-on-deep-muted);margin-top:4px">Licensed intermediary</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM / SOLUTION -->
+<div style="padding:0 64px 64px">
+  <div style="max-width:1152px;margin:0 auto">
+    <div class="eyebrow" style="margin-bottom:16px">The problem we solve</div>
+    <div style="font-family:var(--font-display);font-size:38px;font-weight:700;letter-spacing:-0.025em;max-width:640px;margin-bottom:16px;line-height:1.1">Traditional insurance is passive.<br>We make it <em style="font-style:normal;color:var(--color-surface-accent)">interactive.</em></div>
+    <p style="font-size:16px;line-height:1.6;color:var(--color-text-secondary);max-width:600px;margin-bottom:36px">In most CEE markets, group life insurance is disconnected from daily life. Wellivo adds the missing engagement layer — proven at scale by YuLife and Betterfly globally, now built for this market first.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="col-2">
+      <div class="glass" style="padding:32px;border-top:3px solid var(--color-state-warning)">
+        <div class="eyebrow" style="color:var(--color-state-warning);margin-bottom:16px">The passive model</div>
+        <div style="font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:12px">Invisible cover, forgotten after enrollment</div>
+        <p style="font-size:14px;line-height:1.65;color:var(--color-text-secondary)">Employees engage with their coverage exactly twice — at onboarding and at a claim. Employers fund it blind, with no view of adoption. Insurers lean on price at renewal. Nobody wins.</p>
+      </div>
+      <div class="glass" style="padding:32px;border-top:3px solid var(--color-state-success)">
+        <div class="eyebrow" style="color:var(--color-state-success);margin-bottom:16px">The Wellivo model</div>
+        <div style="font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:12px">A closed loop between behaviour and benefit value</div>
+        <p style="font-size:14px;line-height:1.65;color:var(--color-text-secondary)">One platform aligning all three stakeholders at once. Employers get visible ROI. Employees get real daily value. Insurers gain behavioural insight they've never had — without changing existing policy structures.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<div class="section">
+  <div class="eyebrow" style="margin-bottom:16px">Who we are</div>
+  <div style="font-family:var(--font-display);font-size:38px;font-weight:700;letter-spacing:-0.025em;margin-bottom:16px">Founded in Brno, built for CEE.</div>
+  <p style="font-size:16px;line-height:1.6;color:var(--color-text-secondary);max-width:600px;margin-bottom:40px">A team from insurance, finance, and technology. We saw the same problem everywhere — group life insurance is funded by employers, offered as standard, and engaged with by almost no one. So we fixed it.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px" class="col-3">
+    <div class="glass" style="padding:28px">
+      <div style="width:56px;height:56px;border-radius:var(--radius-glass-sm);background:var(--tint-azure);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--color-surface-accent);margin-bottom:16px">TM</div>
+      <span class="tag-azure" style="margin-bottom:12px">Co-Founder</span>
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:8px">Tornike Makhachadze</div>
+      <p style="font-size:13.5px;line-height:1.6;color:var(--color-text-secondary)">Market strategy and business development. Background in insurance and brokerage, with international sales and product positioning experience across CEE markets.</p>
+    </div>
+    <div class="glass" style="padding:28px">
+      <div style="width:56px;height:56px;border-radius:var(--radius-glass-sm);background:var(--tint-azure);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--color-surface-accent);margin-bottom:16px">GC</div>
+      <span class="tag-azure" style="margin-bottom:12px">Co-Founder</span>
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:8px">Giorgi Chincharauli</div>
+      <p style="font-size:13.5px;line-height:1.6;color:var(--color-text-secondary)">Financial architecture and risk strategy. Background in financial modelling and corporate analytics for international organisations, focused on unit economics and investment readiness.</p>
+    </div>
+    <div class="glass" style="padding:28px">
+      <div style="width:56px;height:56px;border-radius:var(--radius-glass-sm);background:rgba(150,160,184,0.15);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--color-text-secondary);margin-bottom:16px">PM</div>
+      <span class="tag-glass" style="margin-bottom:12px">Advisor and Partner</span>
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:8px">Pavel Michajlovský</div>
+      <p style="font-size:13.5px;line-height:1.6;color:var(--color-text-secondary)">15+ years of executive insurance experience including senior roles at AXA Partners. Specialises in EU regulatory frameworks, claims operations, and institutional relations.</p>
+    </div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<div style="padding:0 64px 64px">
+  <div style="max-width:1152px;margin:0 auto">
+    <div class="eyebrow" style="margin-bottom:16px">What Wellivo believes in</div>
+    <div style="font-family:var(--font-display);font-size:38px;font-weight:700;letter-spacing:-0.025em;margin-bottom:40px">Three things we won't<br><em style="font-style:normal;color:var(--color-surface-accent)">compromise on.</em></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px" class="col-3">
+      <div class="glass" style="padding:32px">
+        <div style="width:52px;height:52px;border-radius:15px;background:var(--tint-azure);color:var(--color-surface-accent);display:flex;align-items:center;justify-content:center;margin-bottom:20px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:10px">Privacy first, always</div>
+        <p style="font-size:14px;line-height:1.6;color:var(--color-text-secondary)">We read steps and activity — nothing else. Individual health data is never shared with employers or insurers. Consent-first architecture, not retrofitted compliance.</p>
+      </div>
+      <div class="glass" style="padding:32px">
+        <div style="width:52px;height:52px;border-radius:15px;background:var(--tint-azure);color:var(--color-surface-accent);display:flex;align-items:center;justify-content:center;margin-bottom:20px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:10px">Behaviour deserves recognition</div>
+        <p style="font-size:14px;line-height:1.6;color:var(--color-text-secondary)">Healthy choices should translate into something real — better coverage, tangible rewards, visible daily progress. Coins earned by actual movement, not purchased.</p>
+      </div>
+      <div class="glass" style="padding:32px">
+        <div style="width:52px;height:52px;border-radius:15px;background:var(--tint-azure);color:var(--color-surface-accent);display:flex;align-items:center;justify-content:center;margin-bottom:20px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:10px">All three win, or none do</div>
+        <p style="font-size:14px;line-height:1.6;color:var(--color-text-secondary)">Wellivo only works if employees, employers, and insurers each get clear value. We design for alignment — not trade-offs. Made for the legal reality of CEE.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div style="padding:0 64px 80px">
+  <div class="glass-deep" style="max-width:1152px;margin:0 auto;padding:56px;text-align:center">
+    <div style="font-family:var(--font-display);font-size:42px;font-weight:700;letter-spacing:-0.025em;color:var(--color-text-on-deep);max-width:600px;margin:0 auto;line-height:1.1">Let's build a benefit people actually <em style="font-style:normal;color:var(--color-surface-accent)">feel.</em></div>
+    <p style="font-size:14.5px;color:var(--color-text-on-deep-muted);margin:16px auto 28px;max-width:480px">Book a demo, explore a partnership, or reach out to start a conversation.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-accent" onclick="showPage('contact')">Book a demo</button>
+      <button class="btn-ghost-deep" onclick="showPage('contact')">Contact us</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER (repeated) -->
+<footer style="padding:0 64px 48px">
+  <div class="glass-deep" style="max-width:1152px;margin:0 auto;padding:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
+    <div><span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-0.02em;color:var(--color-text-on-deep)"><span style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--color-surface-accent),rgba(255,255,255,0.65));display:inline-block;box-shadow:var(--shadow-accent),inset 0 1px 1px rgba(255,255,255,0.8)"></span>wellivo</span><p style="font-size:12.5px;color:var(--color-text-on-deep-muted);margin-top:14px;max-width:280px;line-height:1.6">Wellness, rewarded. Built for CEE.</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:48px">
+      <div style="display:flex;flex-direction:column"><div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:14px">Navigate</div><a href="#" onclick="showPage('home');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Home</a><a href="#" onclick="showPage('product');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Product</a><a href="#" onclick="showPage('contact');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Contact</a></div>
+      <div style="display:flex;flex-direction:column"><div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:14px">Legal</div><a href="#" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Privacy</a><a href="#" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Terms</a><a href="#" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">GDPR</a></div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:11.5px;color:var(--color-text-tertiary);margin-top:20px">© 2026 Wellivo s.r.o. · Brno, Czech Republic · All rights reserved</div>
+</footer>
+</div><!-- end page-about -->
+
+
+<!-- ════════════════════════════════════════════
+     PAGE 3 — PRODUCT
+════════════════════════════════════════════ -->
+<div id="page-product" class="page">
+
+<!-- HERO -->
+<section style="position:relative;overflow:hidden;padding:80px 64px 56px">
+  <div aria-hidden="true" style="pointer-events:none;position:absolute;inset:0;z-index:-1">
+    <img src="assets/a16.jpg" alt="" style="position:absolute;width:100%;height:100%;object-fit:cover">
+    <div style="position:absolute;inset:0;background:radial-gradient(700px 360px at 80% 0%,rgba(255,170,128,0.14),transparent 70%),linear-gradient(180deg,rgba(234,238,247,0.96) 0%,rgba(234,238,247,0.7) 60%,rgba(234,238,247,0.92) 100%)"></div>
+  </div>
+  <div style="max-width:1152px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;position:relative" class="hero-grid">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px">The platform</div>
+      <div style="font-family:var(--font-display);font-size:64px;font-weight:700;letter-spacing:-0.03em;line-height:0.98;margin-bottom:24px" class="t-hero-display">The engagement layer for <em style="font-style:normal;color:var(--color-surface-accent)">group life insurance.</em></div>
+      <p style="font-size:17px;line-height:1.6;color:var(--color-text-secondary);max-width:500px;margin-bottom:32px">Wellivo takes the group life cover employers already offer and turns it into a daily-use benefit — using just a smartphone. No wearable, no new cost, no change to existing policy structures.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn-accent" onclick="showPage('contact')">Book a demo <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16m-6-6l6 6-6 6"/></svg></button>
+        <button class="btn-glass" onclick="showPage('contact')">Start a pilot</button>
+      </div>
+    </div>
+    <div class="glass-deep" style="padding:32px">
+      <div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:16px">Platform modules</div>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--color-border-deep)"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-state-success);flex-shrink:0"></span><span style="font-size:14px;color:var(--color-text-on-deep-muted)">Activity tracking (Apple Health / Google Fit)</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--color-border-deep)"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-surface-accent);flex-shrink:0"></span><span style="font-size:14px;color:var(--color-text-on-deep-muted)">Points engine and gamification layer</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--color-border-deep)"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-surface-accent);flex-shrink:0"></span><span style="font-size:14px;color:var(--color-text-on-deep-muted)">Reward marketplace — vouchers, experiences</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--color-border-deep)"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-state-success);flex-shrink:0"></span><span style="font-size:14px;color:var(--color-text-on-deep-muted)">Dynamic coverage growth logic</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--color-border-deep)"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-state-success);flex-shrink:0"></span><span style="font-size:14px;color:var(--color-text-on-deep-muted)">Employer analytics and anonymised reporting</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--color-border-deep)"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-state-success);flex-shrink:0"></span><span style="font-size:14px;color:var(--color-text-on-deep-muted)">Insurer portal and behavioural data export</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-state-success);flex-shrink:0"></span><span style="font-size:14px;color:var(--color-text-on-deep-muted)">GDPR consent management</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP SCREENS -->
+<div class="section">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:32px">
+    <div style="text-align:center">
+      <div class="eyebrow" style="margin-bottom:12px">The app they love</div>
+      <div style="font-family:var(--font-display);font-size:38px;font-weight:700;letter-spacing:-0.025em;max-width:560px">Everything your team needs, in their pocket.</div>
+    </div>
+    <div style="width:100%;overflow:hidden;border-radius:var(--radius-glass);background:var(--color-surface-glass);border:1px solid var(--color-border-glass);box-shadow:inset 0 1px 0 rgba(255,255,255,0.9);padding:40px 32px">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px" class="col-3">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+          <div style="background:var(--color-surface-deep);border-radius:36px;padding:6px;box-shadow:var(--shadow-glass-lg);max-width:230px;width:100%"><img src="assets/a25.png" alt="Wellivo home screen: today's steps, goal ring and live streak" style="display:block;width:100%;height:auto;border-radius:30px"></div>
+          <div style="text-align:center"><span class="tag-azure" style="margin-bottom:8px;display:inline-flex">Today</span><p style="font-size:13px;line-height:1.5;color:var(--color-text-secondary);max-width:220px">Open to today's goal ring, coins and live streak.</p></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+          <div style="background:var(--color-surface-deep);border-radius:36px;padding:6px;box-shadow:var(--shadow-glass-lg);max-width:230px;width:100%"><img src="assets/a26.png" alt="Progress screen: steps this week and goal history" style="display:block;width:100%;height:auto;border-radius:30px"></div>
+          <div style="text-align:center"><span class="tag-azure" style="margin-bottom:8px;display:inline-flex">Progress</span><p style="font-size:13px;line-height:1.5;color:var(--color-text-secondary);max-width:220px">Watch the week add up — steps, sleep and coverage tier.</p></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+          <div style="background:var(--color-surface-deep);border-radius:36px;padding:6px;box-shadow:var(--shadow-glass-lg);max-width:230px;width:100%"><img src="assets/a27.png" alt="Rewards screen: vouchers, discounts and donations" style="display:block;width:100%;height:auto;border-radius:30px"></div>
+          <div style="text-align:center"><span class="tag-azure" style="margin-bottom:8px;display:inline-flex">Rewards</span><p style="font-size:13px;line-height:1.5;color:var(--color-text-secondary);max-width:220px">Spend coins on a coffee, a perk, or a donation.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GAMIFICATION -->
+<div style="padding:0 64px 64px">
+  <div style="max-width:1152px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center" class="hero-grid">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px">Employee experience</div>
+      <div style="font-family:var(--font-display);font-size:38px;font-weight:700;letter-spacing:-0.025em;line-height:1.1;margin-bottom:20px">Gamification that keeps employees <em style="font-style:normal;color:var(--color-surface-accent)">coming back.</em></div>
+      <p style="font-size:15.5px;line-height:1.7;color:var(--color-text-secondary);margin-bottom:28px">Challenges, streaks, leaderboards, and campaigns turn a passive benefit into something employees open every day of the week.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="glass" style="padding:20px"><div style="font-size:22px;margin-bottom:10px">🔥</div><div style="font-weight:700;font-size:15px;margin-bottom:5px">Streaks</div><p style="font-size:13px;color:var(--color-text-secondary);line-height:1.5">Daily and weekly activity streaks that build habitual engagement.</p></div>
+        <div class="glass" style="padding:20px"><div style="font-size:22px;margin-bottom:10px">🏆</div><div style="font-weight:700;font-size:15px;margin-bottom:5px">Leaderboards</div><p style="font-size:13px;color:var(--color-text-secondary);line-height:1.5">Optional team rankings that drive friendly competition.</p></div>
+        <div class="glass" style="padding:20px"><div style="font-size:22px;margin-bottom:10px">🎯</div><div style="font-weight:700;font-size:15px;margin-bottom:5px">Challenges</div><p style="font-size:13px;color:var(--color-text-secondary);line-height:1.5">Seasonal and employer-set step campaigns and wellbeing weeks.</p></div>
+        <div class="glass" style="padding:20px"><div style="font-size:22px;margin-bottom:10px">🎁</div><div style="font-weight:700;font-size:15px;margin-bottom:5px">Rewards</div><p style="font-size:13px;color:var(--color-text-secondary);line-height:1.5">Vouchers, experiences, charitable giving, or cafeteria credits.</p></div>
+      </div>
+    </div>
+    <!-- LEADERBOARD CARD -->
+    <div class="glass-deep" style="padding:32px;min-height:420px">
+      <div class="eyebrow" style="color:var(--color-text-on-deep-muted)">Spring steps · team challenge</div>
+      <div style="font-family:var(--font-display);font-size:48px;font-weight:700;color:var(--color-text-on-deep);line-height:1;margin:8px 0 4px;font-variant-numeric:tabular-nums">62%</div>
+      <div style="font-size:11.5px;color:var(--color-text-on-deep-muted);margin-bottom:20px">1,240,000 of 2,000,000 steps</div>
+      <div style="height:8px;background:rgba(255,255,255,0.12);border-radius:999px;overflow:hidden;margin-bottom:20px"><div style="width:62%;height:100%;background:var(--color-surface-accent);border-radius:999px"></div></div>
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08)"><div style="width:20px;font-family:var(--font-display);font-weight:700;color:var(--color-surface-accent);font-size:14px">1</div><div style="flex:1;font-size:14px;font-weight:600;color:var(--color-text-on-deep)">Finance and Ops</div><div style="font-size:13px;font-weight:600;color:var(--color-text-on-deep);font-variant-numeric:tabular-nums">420,840</div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08)"><div style="width:20px;font-size:14px;color:var(--color-text-on-deep-muted)">2</div><div style="flex:1;font-size:14px;color:var(--color-text-on-deep-muted)">IT and Engineering</div><div style="font-size:13px;color:var(--color-text-on-deep-muted);font-variant-numeric:tabular-nums">384,210</div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08)"><div style="width:20px;font-size:14px;color:var(--color-text-on-deep-muted)">3</div><div style="flex:1;font-size:14px;color:var(--color-text-on-deep-muted)">People and HR</div><div style="font-size:13px;color:var(--color-text-on-deep-muted);font-variant-numeric:tabular-nums">312,500</div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0"><div style="width:20px;font-size:14px;color:var(--color-text-on-deep-muted)">4</div><div style="flex:1;font-size:14px;color:var(--color-text-on-deep-muted)">Marketing</div><div style="font-size:13px;color:var(--color-text-on-deep-muted);font-variant-numeric:tabular-nums">122,450</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:16px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M8 20h8"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg><span style="font-size:12px;color:var(--color-text-on-deep-muted)">Reward pool · 8,000 coins · ends in 4 days</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOR EMPLOYERS -->
+<div class="section" style="padding-top:0">
+  <div style="display:grid;grid-template-columns:3fr 2fr;gap:64px;align-items:start" class="hero-grid">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px">For employers</div>
+      <div style="font-family:var(--font-display);font-size:38px;font-weight:700;letter-spacing:-0.025em;line-height:1.1;margin-bottom:20px">The benefit you already fund, <em style="font-style:normal;color:var(--color-surface-accent)">working harder.</em></div>
+      <p style="font-size:15.5px;line-height:1.7;color:var(--color-text-secondary);margin-bottom:28px">Wellivo transforms your group life cover into a daily-use platform at zero deployment cost. You get an anonymised, aggregated dashboard showing real participation — without ever seeing individual health records.</p>
+      <ul class="checklist">
+        <li><span class="check-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2.5" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span><span>Anonymised aggregate engagement and participation dashboard</span></li>
+        <li><span class="check-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2.5" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span><span>Zero new deployment cost — tax-efficient under Section 6 of the Czech Income Tax Act</span></li>
+        <li><span class="check-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2.5" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span><span>Fits existing HR and benefit workflows — minimal admin overhead</span></li>
+        <li><span class="check-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2.5" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span><span>No individual health data ever visible to employers or insurers</span></li>
+        <li><span class="check-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2.5" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span><span>Measurable participation that strengthens employer brand at renewal</span></li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="glass-deep" style="padding:28px">
+        <div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:14px">Insurer portal</div>
+        <div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--color-text-on-deep);margin-bottom:10px">Distribution partnership</div>
+        <p style="font-size:13px;line-height:1.6;color:var(--color-text-on-deep-muted);margin-bottom:16px">A direct digital channel to an engaged, lower-risk policyholder base — with consent-based longitudinal activity data to sharpen underwriting and reduce churn at renewal.</p>
+        <ul class="checklist" style="gap:8px">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><path d="M5 13l4 4L19 7"/></svg><span style="color:var(--color-text-on-deep-muted);font-size:13px">CNB-licensed IDD intermediary channel</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><path d="M5 13l4 4L19 7"/></svg><span style="color:var(--color-text-on-deep-muted);font-size:13px">Behavioural data for underwriting accuracy</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><path d="M5 13l4 4L19 7"/></svg><span style="color:var(--color-text-on-deep-muted);font-size:13px">GDPR-compliant, consent-based framework</span></li>
+        </ul>
+      </div>
+      <div class="glass" style="padding:24px">
+        <span class="tag-good" style="margin-bottom:12px;display:inline-flex">Compliance ready</span>
+        <div style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:8px">Built for the regulated market</div>
+        <p style="font-size:13.5px;line-height:1.6;color:var(--color-text-secondary)">IDD-compliant intermediary structure. CNB-licensed. GDPR consent-first data model — not bolted on as an afterthought.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div style="padding:0 64px 80px">
+  <div class="glass-deep" style="max-width:1152px;margin:0 auto;padding:56px;text-align:center">
+    <div style="font-family:var(--font-display);font-size:42px;font-weight:700;letter-spacing:-0.025em;color:var(--color-text-on-deep);max-width:560px;margin:0 auto;line-height:1.1">See the platform in <em style="font-style:normal;color:var(--color-surface-accent)">action.</em></div>
+    <p style="font-size:14.5px;color:var(--color-text-on-deep-muted);margin:16px auto 28px;max-width:480px">Book a 30-minute demo or start a pilot conversation with the team.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-accent" onclick="showPage('contact')">Book a demo</button>
+      <button class="btn-ghost-deep" onclick="showPage('contact')">Start a pilot</button>
+    </div>
+  </div>
+</div>
+
+<footer style="padding:0 64px 48px">
+  <div class="glass-deep" style="max-width:1152px;margin:0 auto;padding:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
+    <div><span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-0.02em;color:var(--color-text-on-deep)"><span style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--color-surface-accent),rgba(255,255,255,0.65));display:inline-block;box-shadow:var(--shadow-accent),inset 0 1px 1px rgba(255,255,255,0.8)"></span>wellivo</span><p style="font-size:12.5px;color:var(--color-text-on-deep-muted);margin-top:14px;max-width:280px;line-height:1.6">Group life insurance, rewarded. Built for CEE.</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:48px">
+      <div style="display:flex;flex-direction:column"><div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:14px">Pages</div><a href="#" onclick="showPage('home');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Home</a><a href="#" onclick="showPage('about');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">About</a><a href="#" onclick="showPage('contact');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Contact</a></div>
+      <div style="display:flex;flex-direction:column"><div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:14px">Legal</div><a href="#" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Privacy</a><a href="#" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Terms</a></div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:11.5px;color:var(--color-text-tertiary);margin-top:20px">© 2026 Wellivo s.r.o. · Brno, Czech Republic</div>
+</footer>
+</div><!-- end page-product -->
+
+
+<!-- ════════════════════════════════════════════
+     PAGE 4 — CONTACT
+════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+
+<!-- HERO (dark) -->
+<section style="background:var(--color-surface-deep);padding:80px 64px 64px;position:relative;overflow:hidden;border-bottom:1px solid var(--color-border-deep)">
+  <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(640px 360px at 80% 50%,rgba(61,123,255,0.12),transparent 70%)"></div>
+  <div style="max-width:1152px;margin:0 auto;position:relative">
+    <div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:16px">Get in touch</div>
+    <div style="font-family:var(--font-display);font-size:64px;font-weight:700;letter-spacing:-0.03em;line-height:0.98;color:var(--color-text-on-deep);margin-bottom:20px" class="t-hero-display">Let's start a<br>conversation.</div>
+    <p style="font-size:17px;line-height:1.6;color:var(--color-text-on-deep-muted);max-width:540px;margin-bottom:48px">Whether you're an employer, insurer, or potential partner — we respond within one business day.</p>
+    <!-- AUDIENCE ROUTING -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:800px" class="col-3">
+      <div style="padding:22px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);border-radius:var(--radius-glass);cursor:pointer" onclick="document.getElementById('interest-select').value='Employer / HR director'">
+        <span class="tag-good" style="margin-bottom:12px;display:inline-flex">Employer</span>
+        <div style="font-weight:700;font-size:14px;color:var(--color-text-on-deep);margin-bottom:6px">Explore Wellivo for your team</div>
+        <p style="font-size:12.5px;color:var(--color-text-on-deep-muted)">Book a demo or ask about deployment.</p>
+      </div>
+      <div style="padding:22px;border:1px solid rgba(61,123,255,0.4);background:rgba(61,123,255,0.1);border-radius:var(--radius-glass);cursor:pointer" onclick="document.getElementById('interest-select').value='Insurance professional / insurer'">
+        <span class="tag-accent" style="margin-bottom:12px;display:inline-flex">Insurer</span>
+        <div style="font-weight:700;font-size:14px;color:var(--color-text-on-deep);margin-bottom:6px">Explore a distribution partnership</div>
+        <p style="font-size:12.5px;color:var(--color-text-on-deep-muted)">IDD-compliant partner opportunities in CEE.</p>
+      </div>
+      <div style="padding:22px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);border-radius:var(--radius-glass);cursor:pointer" onclick="document.getElementById('interest-select').value='Investor or accelerator'">
+        <span class="tag-glass" style="margin-bottom:12px;display:inline-flex">Partner</span>
+        <div style="font-weight:700;font-size:14px;color:var(--color-text-on-deep);margin-bottom:6px">Other enquiries</div>
+        <p style="font-size:12.5px;color:var(--color-text-on-deep-muted)">Accelerators, investors, advisors, press.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM + CONTACT INFO -->
+<div class="section">
+  <div style="display:grid;grid-template-columns:5fr 3fr;gap:64px;align-items:start" class="hero-grid">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px">Send us a message</div>
+      <div style="font-family:var(--font-display);font-size:32px;font-weight:700;letter-spacing:-0.02em;margin-bottom:28px">Book a demo or reach out</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px" class="col-2">
+        <div class="field"><label>Full name</label><input type="text" placeholder="Jan Novák"></div>
+        <div class="field"><label>Work email</label><input type="email" placeholder="jan@company.cz"></div>
+      </div>
+      <div class="field" style="margin-bottom:16px"><label>I am a</label>
+        <select id="interest-select">
+          <option value="">Select...</option>
+          <option>Employer / HR director</option>
+          <option>Insurance professional / insurer</option>
+          <option>Investor or accelerator</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:16px"><label>Company and role</label><input type="text" placeholder="e.g. Head of HR, Kooperativa a.s."></div>
+      <div class="field" style="margin-bottom:24px"><label>Message</label><textarea placeholder="Tell us what you're looking for — a demo, a partnership discussion, or just a first conversation."></textarea></div>
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:24px">
+        <div style="width:18px;height:18px;border-radius:4px;background:var(--color-surface-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></div>
+        <span style="font-size:13px;color:var(--color-text-secondary)">I agree to Wellivo's <a href="#" style="color:var(--color-text-link);font-weight:600">Privacy Policy</a> and consent to being contacted about my enquiry.</span>
+      </div>
+      <button class="btn-accent" style="width:100%;justify-content:center;padding:14px">Send message <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16m-6-6l6 6-6 6"/></svg></button>
+      <div style="font-size:12px;color:var(--color-text-tertiary);text-align:center;margin-top:12px">We reply to all enquiries within one business day.</div>
+    </div>
+
+    <div>
+      <div class="eyebrow" style="margin-bottom:20px">Direct contact</div>
+      <div style="display:flex;flex-direction:column;gap:18px;margin-bottom:32px">
+        <div style="display:flex;align-items:flex-start;gap:14px">
+          <div style="width:40px;height:40px;border-radius:var(--radius-glass-sm);background:var(--tint-azure);border:1px solid var(--color-border-glass);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--color-surface-accent)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+          <div><div style="font-weight:600;font-size:14px;margin-bottom:3px">Email</div><div style="font-size:13px;color:var(--color-text-secondary)">hello@wellivo.com</div></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:14px">
+          <div style="width:40px;height:40px;border-radius:var(--radius-glass-sm);background:var(--tint-azure);border:1px solid var(--color-border-glass);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--color-surface-accent)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div style="font-weight:600;font-size:14px;margin-bottom:3px">Office</div><div style="font-size:13px;color:var(--color-text-secondary)">Brno, Czech Republic</div></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:14px">
+          <div style="width:40px;height:40px;border-radius:var(--radius-glass-sm);background:var(--tint-azure);border:1px solid var(--color-border-glass);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--color-surface-accent)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><div style="font-weight:600;font-size:14px;margin-bottom:3px">Response time</div><div style="font-size:13px;color:var(--color-text-secondary)">Within one business day. Demo slots available Mon–Fri, 9:00–17:00 CET.</div></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:14px">
+          <div style="width:40px;height:40px;border-radius:var(--radius-glass-sm);background:var(--tint-azure);border:1px solid var(--color-border-glass);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--color-surface-accent)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div><div style="font-weight:600;font-size:14px;margin-bottom:3px">Regulatory</div><div style="font-size:13px;color:var(--color-text-secondary)">For IDD and CNB-related partnership discussions, please note your organisation and regulatory context.</div></div>
+        </div>
+      </div>
+      <div class="glass" style="padding:22px;border-radius:var(--radius-glass-sm)">
+        <div class="eyebrow" style="margin-bottom:10px">Trust marks</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-text-secondary)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg> CNB licensed · IDD compliant</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-text-secondary)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg> GDPR · consent-first architecture</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-text-secondary)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg> No individual health data shared</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-text-secondary)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-surface-accent)" stroke-width="2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg> No wearable required</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div style="padding:0 64px 64px">
+  <div style="max-width:1152px;margin:0 auto">
+    <div class="eyebrow" style="margin-bottom:16px">Before you send</div>
+    <div style="font-family:var(--font-display);font-size:38px;font-weight:700;letter-spacing:-0.025em;margin-bottom:36px">Common questions</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="col-2">
+      <div class="glass" style="padding:24px"><div style="font-family:var(--font-display);font-weight:700;font-size:17px;margin-bottom:10px">Does Wellivo replace our existing group life policy?</div><p style="font-size:13.5px;line-height:1.65;color:var(--color-text-secondary)">No — Wellivo sits on top of your existing cover and adds the engagement and rewards layer. Your current policy and insurer relationship stays in place. We complement, not compete.</p></div>
+      <div class="glass" style="padding:24px"><div style="font-family:var(--font-display);font-weight:700;font-size:17px;margin-bottom:10px">Does it cost employers anything extra?</div><p style="font-size:13.5px;line-height:1.65;color:var(--color-text-secondary)">Wellivo is structured as a tax-efficient benefit under Section 6 of the Czech Income Tax Act, so the cost is typically offset. We'll walk through the numbers in the demo.</p></div>
+      <div class="glass" style="padding:24px"><div style="font-family:var(--font-display);font-weight:700;font-size:17px;margin-bottom:10px">Can individual employee health data be seen?</div><p style="font-size:13.5px;line-height:1.65;color:var(--color-text-secondary)">No. Employer dashboards show anonymised, aggregated participation data only. Individual health data is never shared with employers or insurers — by design, not just policy.</p></div>
+      <div class="glass" style="padding:24px"><div style="font-family:var(--font-display);font-weight:700;font-size:17px;margin-bottom:10px">Is Wellivo available outside the Czech Republic?</div><p style="font-size:13.5px;line-height:1.65;color:var(--color-text-secondary)">We're launching in the Czech Republic first, with planned expansion across CEE. If you're in Slovakia, Poland, Austria, or Germany — get in touch. We're building relationships now.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div style="padding:0 64px 80px">
+  <div class="glass-deep" style="max-width:1152px;margin:0 auto;padding:56px;text-align:center">
+    <div style="font-family:var(--font-display);font-size:42px;font-weight:700;letter-spacing:-0.025em;color:var(--color-text-on-deep);max-width:560px;margin:0 auto;line-height:1.1">Ready when <em style="font-style:normal;color:var(--color-surface-accent)">you are.</em></div>
+    <p style="font-size:14.5px;color:var(--color-text-on-deep-muted);margin:16px auto 28px;max-width:480px">Book a demo, send a message, or give us a call. We'll take it from there.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-accent" onclick="document.querySelector('#page-contact .section').scrollIntoView({behavior:'smooth'})">Book a demo</button>
+      <button class="btn-ghost-deep" onclick="document.querySelector('#page-contact .section').scrollIntoView({behavior:'smooth'})">Send a message</button>
+    </div>
+  </div>
+</div>
+
+<footer style="padding:0 64px 48px">
+  <div class="glass-deep" style="max-width:1152px;margin:0 auto;padding:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
+    <div><span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-0.02em;color:var(--color-text-on-deep)"><span style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--color-surface-accent),rgba(255,255,255,0.65));display:inline-block;box-shadow:var(--shadow-accent),inset 0 1px 1px rgba(255,255,255,0.8)"></span>wellivo</span><p style="font-size:12.5px;color:var(--color-text-on-deep-muted);margin-top:14px;max-width:280px;line-height:1.6">Wellness, rewarded. Built for CEE.</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:48px">
+      <div style="display:flex;flex-direction:column"><div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:14px">Pages</div><a href="#" onclick="showPage('home');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Home</a><a href="#" onclick="showPage('about');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">About</a><a href="#" onclick="showPage('product');return false" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Product</a></div>
+      <div style="display:flex;flex-direction:column"><div class="eyebrow" style="color:var(--color-text-on-deep-muted);margin-bottom:14px">Legal</div><a href="#" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Privacy</a><a href="#" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">Terms</a><a href="#" style="font-size:13px;color:var(--color-text-on-deep);padding:5px 0;opacity:0.85">GDPR</a></div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:11.5px;color:var(--color-text-tertiary);margin-top:20px">© 2026 Wellivo s.r.o. · Brno, Czech Republic · All rights reserved</div>
+</footer>
+</div><!-- end page-contact -->
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
